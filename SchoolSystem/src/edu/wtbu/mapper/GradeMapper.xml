@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.wtbu.dao.GradeDao">
+
+	<insert id="addGrade" parameterType="map">
+		INSERT INTO grade
+		(StudentNo, CourseNo, score, ExamTime, ExamPlace)
+		VALUES
+		(#{StudentNo}, #{CourseNo}, #{score}, #{ExamTime}, #{ExamPlace})
+	</insert>
+
+	<select id="checkGradeExists" resultType="boolean">
+		SELECT COUNT(*) &gt; 0
+		FROM grade WHERE StudentNo = #{studentNo} AND CourseNo =
+		#{courseNo}
+	</select>
+
+	<select id="checkSelectionStatus" resultType="int">
+		SELECT
+		IFNULL((SELECT status FROM course_selection WHERE StudentNo =
+		#{studentNo} AND CourseNo = #{courseNo}), 0)
+	</select>
+
+	<select id="getGradeById" parameterType="int"
+		resultType="hashmap">
+		SELECT * FROM grade WHERE id = #{id}
+	</select>
+
+	<update id="updateGrade" parameterType="map">
+		UPDATE grade SET
+		score = #{score} WHERE id = #{id}
+	</update>
+
+	<select id="findGrade" resultType="hashmap">
+		SELECT g.*, s.name AS studentName, c.CourseName, ci.ClassName
+		FROM grade g
+		LEFT JOIN student s ON g.StudentNo = s.StudentNo
+		LEFT JOIN
+		course c ON g.CourseNo = c.CourseNo
+		LEFT JOIN class_info ci ON s.ClassId = ci.id
+		WHERE 1=1
+		<if test="params.studentNo != null and params.studentNo != ''">
+			AND g.StudentNo = #{params.studentNo}
+		</if>
+		<if test="params.studentName != null and params.studentName != ''">
+			AND s.name LIKE CONCAT('%', #{params.studentName}, '%')
+		</if>
+		<if test="params.courseName != null and params.courseName != ''">
+			AND c.CourseName LIKE CONCAT('%', #{params.courseName},
+			'%')
+		</if>
+		<if test="params.className != null and params.className != ''">
+			AND ci.ClassName LIKE CONCAT('%', #{params.className}, '%')
+		</if>
+		LIMIT #{offset}, #{pageSize}
+	</select>
+
+	<select id="countGrade" parameterType="map" resultType="int">
+		SELECT COUNT(*)
+		FROM grade g
+		LEFT JOIN student s ON
+		g.StudentNo = s.StudentNo
+		LEFT JOIN course c ON g.CourseNo =
+		c.CourseNo
+		LEFT JOIN class_info ci ON s.ClassId = ci.id
+		WHERE 1=1
+		<if test="studentNo != null and studentNo != ''">
+			AND g.StudentNo = #{studentNo}
+		</if>
+		<if test="studentName != null and studentName != ''">
+			AND s.name LIKE CONCAT('%', #{studentName}, '%')
+		</if>
+		<if test="courseName != null and courseName != ''">
+			AND c.CourseName LIKE CONCAT('%', #{courseName}, '%')
+		</if>
+		<if test="className != null and className != ''">
+			AND ci.ClassName LIKE CONCAT('%', #{className}, '%')
+		</if>
+	</select>
+
+	<select id="checkStudentExists" parameterType="string"
+		resultType="boolean">
+		SELECT COUNT(*) &gt; 0 FROM student WHERE StudentNo =
+		#{studentNo}
+	</select>
+
+	<select id="checkCourseExists" parameterType="string"
+		resultType="boolean">
+		SELECT COUNT(*) &gt; 0 FROM course WHERE CourseNo =
+		#{courseNo}
+	</select>
+
+</mapper>

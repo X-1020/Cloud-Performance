@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.wtbu.dao.CourseSelectionDao">
+
+	<insert id="addSelection" parameterType="map">
+		INSERT INTO
+		course_selection (StudentNo, CourseNo, SelectDate, status)
+		VALUES
+		(#{StudentNo}, #{CourseNo}, CURDATE(), #{status})
+	</insert>
+
+	<select id="checkSelectionExists" resultType="boolean">
+		SELECT COUNT(*)
+		&gt; 0 FROM course_selection
+		WHERE StudentNo = #{studentNo} AND
+		CourseNo = #{courseNo}
+	</select>
+
+	<select id="getSelectionById" parameterType="int"
+		resultType="hashmap">
+		SELECT * FROM course_selection WHERE id = #{id}
+	</select>
+
+	<update id="updateSelectionStatus">
+		UPDATE course_selection SET status = #{status} WHERE
+		id = #{id}
+	</update>
+
+	<select id="findSelection" resultType="hashmap">
+		SELECT cs.*, s.name AS studentName, c.CourseName, ci.ClassName, g.score AS gradeScore
+		FROM
+		course_selection cs
+		LEFT JOIN student s ON cs.StudentNo =
+		s.StudentNo
+		LEFT JOIN course c ON cs.CourseNo = c.CourseNo
+		LEFT JOIN class_info ci ON s.ClassId = ci.id
+		LEFT JOIN grade g ON cs.StudentNo = g.StudentNo AND cs.CourseNo = g.CourseNo
+		WHERE 1=1
+		<if test="params.studentNo != null and params.studentNo != ''">
+			AND cs.StudentNo = #{params.studentNo}
+		</if>
+		<if test="params.courseNo != null and params.courseNo != ''">
+			AND cs.CourseNo = #{params.courseNo}
+		</if>
+		<if test="params.status != null">
+			AND cs.status = #{params.status}
+		</if>
+		LIMIT #{offset}, #{pageSize}
+	</select>
+
+	<select id="countSelection" parameterType="map" resultType="int">
+		SELECT COUNT(*)
+		FROM course_selection cs
+		WHERE 1=1
+		<if test="studentNo != null and studentNo != ''">
+			AND cs.StudentNo = #{studentNo}
+		</if>
+		<if test="courseNo != null and courseNo != ''">
+			AND cs.CourseNo = #{courseNo}
+		</if>
+		<if test="status != null">
+			AND cs.status = #{status}
+		</if>
+	</select>
+
+	<select id="checkStudentExists" parameterType="string"
+		resultType="boolean">
+		SELECT COUNT(*) &gt; 0 FROM student WHERE StudentNo =
+		#{studentNo}
+	</select>
+
+	<select id="checkCourseExists" parameterType="string"
+		resultType="boolean">
+		SELECT COUNT(*) &gt; 0 FROM course WHERE CourseNo =
+		#{courseNo}
+	</select>
+
+</mapper>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成绩管理系统</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.login-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== 左侧面板 ===== */
+.login-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #1a365d;
+  padding: 40px;
+}
+
+.login-left .brand-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 24px;
+  background: #3182ce;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.login-left .brand-title {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.login-left .brand-subtitle {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* ===== 右侧表单面板 ===== */
+.login-right {
+  width: 420px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+  background: #fff;
+}
+
+.login-right .form-header {
+  margin-bottom: 32px;
+}
+
+.login-right .form-header h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.login-right .form-header p {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 角色切换 */
+.role-switcher {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.role-switcher .role-btn {
+  flex: 1;
+  padding: 12px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fafafa;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: #666;
+}
+
+.role-switcher .role-btn.active {
+  border-color: #3182ce;
+  background: #3182ce;
+  color: #fff;
+}
+
+/* 输入框 */
+.input-field {
+  margin-bottom: 16px;
+}
+
+.input-field label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.input-field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-field input:focus {
+  border-color: #3182ce;
+}
+
+/* 登录按钮 */
+.btn-submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  cursor: pointer;
+  color: #fff;
+  background: #3182ce;
+  transition: background 0.2s;
+}
+
+.btn-submit:hover {
+  background: #2c5aa0;
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 错误提示 */
+.login-error {
+  text-align: center;
+  margin-top: 12px;
+  min-height: 20px;
+  font-size: 13px;
+  color: #e53e3e;
+}
+
+/* 底部 */
+.login-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 12px;
+  color: #bbb;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 800px) {
+  .login-wrapper { flex-direction: column; }
+  .login-left {
+    min-height: 180px;
+    flex: none;
+    padding: 32px 24px;
+  }
+  .login-left .brand-title { font-size: 22px; }
+  .login-right {
+    width: 100%;
+    flex: 1;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-right { padding: 24px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="login-wrapper">
+  <div class="login-left">
+    <div class="brand-icon">成</div>
+    <div class="brand-title">成绩管理系统</div>
+    <div class="brand-subtitle">GRADE MANAGEMENT SYSTEM</div>
+  </div>
+
+  <div class="login-right">
+    <div class="form-header">
+      <h2>欢迎登录</h2>
+      <p>请选择角色并输入账号信息</p>
+    </div>
+
+    <div class="role-switcher">
+      <div class="role-btn active" data-role="teacher">教师登录</div>
+      <div class="role-btn" data-role="student">学生登录</div>
+    </div>
+
+    <div class="input-field">
+      <label id="userNoLabel">工号</label>
+      <input type="text" id="userNo" placeholder="请输入工号" autocomplete="off">
+    </div>
+
+    <div class="input-field">
+      <label>密码</label>
+      <input type="password" id="password" placeholder="请输入密码" autocomplete="off">
+    </div>
+
+    <button class="btn-submit" id="btnLogin">登 录</button>
+
+    <div class="login-error" id="errorMsg"></div>
+
+    <div class="login-footer">成绩管理系统</div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+(function () {
+  var roleBtns = document.querySelectorAll('.role-btn');
+  var userNoInput = document.getElementById('userNo');
+  var userNoLabel = document.getElementById('userNoLabel');
+  var passwordInput = document.getElementById('password');
+  var btnLogin = document.getElementById('btnLogin');
+  var errorMsg = document.getElementById('errorMsg');
+  var currentRole = 'teacher';
+
+  function onRoleChange(role) {
+    currentRole = role;
+    var isTeacher = role === 'teacher';
+    userNoLabel.textContent = isTeacher ? '工号' : '学号';
+    userNoInput.placeholder = isTeacher ? '请输入工号' : '请输入学号';
+    userNoInput.value = '';
+    passwordInput.value = '';
+    errorMsg.textContent = '';
+
+    roleBtns.forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.role === role);
+    });
+
+    userNoInput.focus();
+  }
+
+  roleBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      onRoleChange(btn.dataset.role);
+    });
+  });
+
+  btnLogin.addEventListener('click', function (e) {
+    e.preventDefault();
+    errorMsg.textContent = '';
+
+    var userNo = userNoInput.value.trim();
+    var password = passwordInput.value.trim();
+
+    if (!userNo) {
+      errorMsg.textContent = currentRole === 'teacher' ? '请输入工号' : '请输入学号';
+      userNoInput.focus();
+      return;
+    }
+    if (!password) {
+      errorMsg.textContent = '请输入密码';
+      passwordInput.focus();
+      return;
+    }
+
+    btnLogin.disabled = true;
+    btnLogin.textContent = '登录中...';
+
+    ajaxGet(getContextPath() + '/dologin', {
+      role: currentRole,
+      userNo: userNo,
+      password: password
+    }, function (res) {
+      btnLogin.disabled = false;
+      btnLogin.textContent = '登 录';
+
+      if (res.flag === 'success') {
+        var userName = res.data.userInfo.name || '';
+        var target = currentRole === 'teacher'
+          ? 'teacher.html?page=input'
+          : 'student.html?page=course';
+        window.location.href = target + '&userNo=' + encodeURIComponent(userNo) + '&name=' + encodeURIComponent(userName);
+      } else {
+        errorMsg.textContent = res.data || '登录失败，请重试';
+      }
+    });
+  });
+
+  passwordInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') btnLogin.click();
+  });
+
+  userNoInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') passwordInput.focus();
+  });
+})();
+</script>
+</body>
+</html>

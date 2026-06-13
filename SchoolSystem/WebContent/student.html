@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生端 - 成绩管理系统</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+<div class="student-layout">
+  <!-- 顶部栏 -->
+  <header class="top-header">
+    <div class="header-brand">
+      <div class="brand-icon">成</div>
+      <span class="brand-text">成绩管理系统</span>
+    </div>
+    <div class="header-user">
+      <div class="user-info">
+        <div class="user-name" id="userName">--</div>
+        <div class="user-no" id="userNo">--</div>
+      </div>
+      <a href="login.html" class="logout-btn">退出</a>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <!-- 右侧导航栏 -->
+    <aside class="side-nav">
+      <a href="student.html?page=course" class="side-nav-item" data-page="course">
+        <span class="side-nav-icon">&#9632;</span>
+        <span class="side-nav-text">课程选修</span>
+      </a>
+      <a href="student.html?page=grade" class="side-nav-item" data-page="grade">
+        <span class="side-nav-icon">&#9632;</span>
+        <span class="side-nav-text">成绩查询</span>
+      </a>
+    </aside>
+
+    <!-- 左侧主内容 -->
+    <main class="main-content">
+      <!-- 页面1：课程选修 -->
+      <div id="coursePage" class="page-content">
+        <div class="page-header">
+          <h2>课程选修</h2>
+          <div class="stat-badge">可选课程 <span id="courseCount">0</span></div>
+        </div>
+        <div class="content-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>课程编号</th>
+                <th>课程名称</th>
+                <th>学分</th>
+                <th>授课教师</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="courseTableBody">
+              <tr><td colspan="6" class="empty-tip">加载中...</td></tr>
+            </tbody>
+          </table>
+          <div id="coursePagination" class="pagination"></div>
+        </div>
+      </div>
+
+      <!-- 页面2：成绩查询 -->
+      <div id="gradePage" class="page-content">
+        <div class="page-header">
+          <h2>成绩查询</h2>
+          <div class="stat-row">
+            <div class="stat-badge">已出成绩 <span id="gradeCount">0</span></div>
+            <div class="stat-badge highlight">平均分 <span id="avgScore">--</span></div>
+            <div class="stat-badge">最高分 <span id="maxScore">--</span></div>
+            <div class="stat-badge">最低分 <span id="minScore">--</span></div>
+            <div class="stat-badge">已获学分 <span id="totalCredit">0</span></div>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="gradeCourseName" placeholder="输入课程名称搜索">
+          <button class="btn btn-primary" id="gradeSearchBtn">搜索</button>
+          <button class="btn btn-default" id="gradeResetBtn">重置</button>
+        </div>
+        <div class="content-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>课程编号</th>
+                <th>课程名称</th>
+                <th>成绩</th>
+                <th>等级</th>
+                <th>考试时间</th>
+                <th>考试地点</th>
+              </tr>
+            </thead>
+            <tbody id="gradeTableBody">
+              <tr><td colspan="6" class="empty-tip">加载中...</td></tr>
+            </tbody>
+          </table>
+          <div id="gradePagination" class="pagination"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/student.js?v=11"></script>
+</body>
+</html>

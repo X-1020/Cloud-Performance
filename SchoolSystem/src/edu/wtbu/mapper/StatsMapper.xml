@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.wtbu.dao.StatsDao">
+
+	<select id="getStudentGrades" resultType="hashmap">
+		SELECT g.StudentNo,
+		g.CourseNo, g.score, g.ExamTime, c.CourseName, c.credit
+		FROM grade g
+		LEFT
+		JOIN course c ON g.CourseNo = c.CourseNo
+		WHERE g.StudentNo =
+		#{studentNo}
+	</select>
+
+	<select id="checkStudentExists" resultType="boolean">
+		SELECT COUNT(*) &gt;
+		0 FROM student WHERE StudentNo = #{studentNo}
+	</select>
+
+	<select id="getClassGradesByName" resultType="hashmap">
+		SELECT g.StudentNo,
+		g.CourseNo, g.score, c.CourseName, c.credit, cl.ClassName
+		FROM grade g
+		LEFT
+		JOIN student s ON g.StudentNo = s.StudentNo
+		LEFT JOIN
+		course c ON g.CourseNo = c.CourseNo
+		LEFT JOIN class_info cl ON s.ClassId = cl.id
+		WHERE cl.ClassName LIKE CONCAT('%', #{className}, '%')
+	</select>
+
+</mapper>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.wtbu.dao.UserDao">
+
+	<select id="teacherLogin" resultType="java.util.HashMap">
+		SELECT id, TeacherNo,
+		name, gender, department, phone, EntryDate FROM teacher WHERE
+		TeacherNo=#{teacherNo} AND Password=#{password}
+	</select>
+
+	<select id="teacherExists" resultType="boolean">
+		SELECT COUNT(*) &gt; 0
+		FROM teacher WHERE TeacherNo=#{teacherNo}
+	</select>
+
+	<select id="studentLogin" resultType="java.util.HashMap">
+		SELECT id, StudentNo,
+		name, gender, BirthDate, EnrollDate, phone, ClassId FROM
+		student WHERE StudentNo=#{studentNo} AND Password=#{password}
+	</select>
+
+	<select id="studentExists" resultType="boolean">
+		SELECT COUNT(*) &gt; 0
+		FROM student WHERE StudentNo=#{studentNo}
+	</select>
+
+</mapper>

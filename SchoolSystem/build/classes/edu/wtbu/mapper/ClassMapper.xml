@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.wtbu.dao.ClassDao">
+
+	<insert id="addClass" parameterType="map">
+		INSERT INTO class_info
+		(ClassName, college, department, StudentCount)
+		VALUES (#{ClassName},
+		#{college}, #{department}, #{StudentCount})
+	</insert>
+
+	<select id="findClass" resultType="hashmap">
+		SELECT * FROM class_info WHERE 1=1
+		<if test="params.college != null and params.college != ''">
+			AND college = #{params.college}
+		</if>
+		LIMIT #{offset}, #{pageSize}
+	</select>
+
+	<select id="countClass" parameterType="map" resultType="int">
+		SELECT COUNT(*) FROM class_info WHERE 1=1
+		<if test="college != null and college != ''">
+			AND college = #{college}
+		</if>
+	</select>
+
+	<select id="checkClassNameExists" resultType="boolean">
+		SELECT COUNT(*) &gt; 0 FROM class_info WHERE ClassName = #{className}
+		<if test="excludeId != null">
+			AND id != #{excludeId}
+		</if>
+	</select>
+
+	<select id="getClassById" parameterType="int"
+		resultType="hashmap">
+		SELECT * FROM class_info WHERE id = #{id}
+	</select>
+
+	<update id="updateClass" parameterType="map">
+		UPDATE class_info
+		<set>
+			<if test="ClassName != null and ClassName != ''">
+				ClassName = #{ClassName},
+			</if>
+			<if test="college != null and college != ''">
+				college = #{college},
+			</if>
+			<if test="department != null and department != ''">
+				department = #{department},
+			</if>
+			<if test="StudentCount != null">
+				StudentCount = #{StudentCount},
+			</if>
+		</set>
+		WHERE id = #{id}
+	</update>
+
+	<select id="checkStudentExists" parameterType="int"
+		resultType="boolean">
+		SELECT COUNT(*) &gt; 0 FROM student WHERE ClassId =
+		#{classId}
+	</select>
+
+	<delete id="deleteClass" parameterType="int">
+		DELETE FROM class_info
+		WHERE id = #{id}
+	</delete>
+
+</mapper>

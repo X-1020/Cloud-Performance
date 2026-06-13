@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教师端 - 成绩管理系统</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/teacher.css">
+</head>
+<body>
+<div class="teacher-layout">
+  <!-- 顶部栏 -->
+  <header class="top-header">
+    <div class="header-brand">
+      <div class="brand-icon">成</div>
+      <span class="brand-text">成绩管理系统</span>
+    </div>
+    <div class="header-user">
+      <div class="user-info">
+        <div class="user-name" id="teacherName">--</div>
+        <div class="user-no" id="teacherNo">教师</div>
+      </div>
+      <a href="login.html" class="logout-btn">退出</a>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <!-- 右侧导航栏 -->
+    <aside class="side-nav">
+      <a href="teacher.html?page=courses" class="side-nav-item" data-page="courses">
+        <span class="side-nav-icon">&#9632;</span>
+        <span class="side-nav-text">我的课程</span>
+      </a>
+      <a href="teacher.html?page=query" class="side-nav-item" data-page="query">
+        <span class="side-nav-icon">&#9632;</span>
+        <span class="side-nav-text">成绩查询</span>
+      </a>
+    </aside>
+
+    <!-- 左侧主内容 -->
+    <main class="main-content">
+
+      <!-- 页面1：我的课程 -->
+      <div id="coursesPage" class="page-content">
+        <div class="page-header">
+          <h2>我的课程</h2>
+          <p>查看您所教授的课程列表</p>
+        </div>
+        <div class="content-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>课程编号</th>
+                <th>课程名称</th>
+                <th>学分</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="coursesBody">
+              <tr><td colspan="4" class="empty-tip">加载中...</td></tr>
+            </tbody>
+          </table>
+          <div id="coursesPagination" class="pagination"></div>
+        </div>
+      </div>
+
+      <!-- 页面2：成绩录入 -->
+      <div id="inputPage" class="page-content">
+        <div class="page-header">
+          <h2>成绩录入</h2>
+          <p id="inputCourseTitle">录入学生考试成绩</p>
+        </div>
+
+        <!-- 考试信息 -->
+        <div class="content-card" style="margin-bottom: 20px;">
+          <div class="section-title">考试信息</div>
+          <form id="examInfoForm" class="modern-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>课程编号</label>
+                <input type="text" id="examCourseNo" readonly>
+              </div>
+              <div class="form-group">
+                <label>课程名称</label>
+                <input type="text" id="examCourseName" readonly>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputExamTime">考试时间</label>
+                <input type="datetime-local" id="inputExamTime" required>
+              </div>
+              <div class="form-group">
+                <label for="inputExamPlace">考试地点</label>
+                <input type="text" id="inputExamPlace" placeholder="请输入考试地点" required>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 学生列表 -->
+        <div class="content-card">
+          <div class="section-title">学生成绩录入</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>班级</th>
+                <th>成绩（0-100）</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="inputStudentsBody">
+              <tr><td colspan="5" class="empty-tip">请先选择课程</td></tr>
+            </tbody>
+          </table>
+          <div id="inputPagination" class="pagination"></div>
+          <div class="form-actions" style="margin-top: 16px; justify-content: flex-end;">
+            <button type="button" class="btn btn-primary" id="batchSubmitBtn">批量提交成绩</button>
+            <button type="button" class="btn btn-default" id="backToCoursesBtn">返回课程列表</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 页面3：成绩查询 -->
+      <div id="queryPage" class="page-content">
+        <div class="page-header">
+          <h2>成绩查询</h2>
+          <p>根据学号、课程或班级查询学生成绩</p>
+        </div>
+        <div class="search-bar">
+          <div class="search-field">
+            <label for="queryStudentNo">学号</label>
+            <input type="text" id="queryStudentNo" placeholder="输入学号">
+          </div>
+          <div class="search-field">
+            <label for="queryCourseName">课程名称</label>
+            <input type="text" id="queryCourseName" placeholder="输入课程名称">
+          </div>
+          <div class="search-field">
+            <label for="queryClassName">班级名称</label>
+            <input type="text" id="queryClassName" placeholder="输入班级名称">
+          </div>
+          <button class="btn btn-primary search-btn" id="queryGradeBtn">查询</button>
+        </div>
+        <div class="content-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>班级</th>
+                <th>课程</th>
+                <th>成绩</th>
+                <th>考试时间</th>
+                <th>考试地点</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="queryResultBody">
+              <tr><td colspan="8" class="empty-tip">请输入查询条件</td></tr>
+            </tbody>
+          </table>
+          <div id="queryPagination" class="pagination"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- 修改成绩弹窗 -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>修改成绩</h3>
+      <button class="modal-close" id="editCloseBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>成绩ID</label>
+        <input type="text" id="editGradeId" readonly>
+      </div>
+      <div class="form-group">
+        <label>新成绩（0-100）</label>
+        <input type="number" id="editScore" min="0" max="100" placeholder="请输入新成绩">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-default" id="editCancelBtn">取消</button>
+      <button class="btn btn-primary" id="editConfirmBtn">确认修改</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast 提示 -->
+<div class="toast" id="toast"></div>
+
+<script src="js/common.js"></script>
+<script src="js/teacher.js?v=6"></script>
+</body>
+</html>
