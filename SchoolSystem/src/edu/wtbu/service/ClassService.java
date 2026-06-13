@@ -10,6 +10,8 @@ public interface ClassService {
 
 	Result findClass(Map<String, Object> params, int startPage, int pageSize);
 
+	Result findAllClass();
+
 	Result updateClass(Map<String, Object> params);
 
 	Result deleteClass(int id);

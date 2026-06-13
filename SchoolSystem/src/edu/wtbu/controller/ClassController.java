@@ -45,6 +45,16 @@ public class ClassController {
 		}
 	}
 
+	@RequestMapping("findAllClass")
+	@ResponseBody
+	public Result findAllClass() {
+		try {
+			return classService.findAllClass();
+		} catch (Exception e) {
+			return new Result("error", "系统异常");
+		}
+	}
+
 	@RequestMapping("updateClass")
 	@ResponseBody
 	public Result updateClass(@RequestParam HashMap<String, Object> params) {

@@ -15,6 +15,8 @@ public interface ClassDao {
 
 	int countClass(Map<String, Object> params);
 
+	List<HashMap<String, Object>> findAllClass();
+
 	boolean checkClassNameExists(@Param("className") String className, @Param("excludeId") Integer excludeId);
 
 	HashMap<String, Object> getClassById(int id);

@@ -74,6 +74,16 @@ public class ClassServiceImpl implements ClassService {
 	}
 
 	@Override
+	public Result findAllClass() {
+		try {
+			List<HashMap<String, Object>> list = classDao.findAllClass();
+			return new Result("success", list);
+		} catch (Exception e) {
+			return new Result("error", "系统异常");
+		}
+	}
+
+	@Override
 	public Result updateClass(Map<String, Object> params) {
 		Object idObj = params.get("id");
 		if (idObj == null) {

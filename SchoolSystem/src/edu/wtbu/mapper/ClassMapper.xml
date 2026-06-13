@@ -24,6 +24,10 @@
 		</if>
 	</select>
 
+	<select id="findAllClass" resultType="hashmap">
+		SELECT id, ClassName FROM class_info ORDER BY id
+	</select>
+
 	<select id="checkClassNameExists" resultType="boolean">
 		SELECT COUNT(*) &gt; 0 FROM class_info WHERE ClassName = #{className}
 		<if test="excludeId != null">
