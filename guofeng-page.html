@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墨韵雅集 - 国风雅韵</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #c41e3a;
+            --primary-gold: #d4af37;
+            --ink-black: #2c2c2c;
+            --paper-cream: #f5f0e8;
+            --jade-green: #2d8b57;
+            --deep-blue: #1e3a5f;
+            --warm-brown: #8b4513;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', '宋体', serif;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d0 50%, #f5f0e8 100%);
+            color: var(--ink-black);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 水墨画背景 */
+        .ink-wash-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(196, 30, 58, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(45, 139, 87, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(30, 58, 95, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 云纹装饰 */
+        .cloud-pattern {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20,30 Q30,20 40,30 Q50,20 60,30 Q70,20 80,30' stroke='%23d4af37' fill='none' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M20,50 Q30,40 40,50 Q50,40 60,50 Q70,40 80,50' stroke='%23d4af37' fill='none' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M20,70 Q30,60 40,70 Q50,60 60,70 Q70,60 80,70' stroke='%23d4af37' fill='none' stroke-width='0.5' opacity='0.3'/%3E%3C/svg%3E") repeat;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-gold), var(--primary-red));
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .header::before,
+        .header::after {
+            content: '❖';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--paper-cream);
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .header::before { left: 10%; }
+        .header::after { right: 10%; }
+
+        .header h1 {
+            text-align: center;
+            color: var(--paper-cream);
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin: 0;
+        }
+
+        .header p {
+            text-align: center;
+            color: var(--paper-cream);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            letter-spacing: 0.3rem;
+            opacity: 0.9;
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* 卷轴样式卡片 */
+        .scroll-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f4ec 100%);
+            border: 3px solid var(--primary-gold);
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.1),
+                inset 0 2px 8px rgba(212, 175, 55, 0.1);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .scroll-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 40px rgba(0,0,0,0.15),
+                inset 0 2px 8px rgba(212, 175, 55, 0.2);
+        }
+
+        .scroll-card::before,
+        .scroll-card::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--primary-gold);
+        }
+
+        .scroll-card::before {
+            top: -3px;
+            left: -3px;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 10px 0 0 0;
+        }
+
+        .scroll-card::after {
+            bottom: -3px;
+            right: -3px;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 10px 0;
+        }
+
+        /* 标题样式 */
+        .card-title {
+            font-size: 2rem;
+            color: var(--primary-red);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            letter-spacing: 0.3rem;
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        /* 诗词排版 */
+        .poem {
+            text-align: center;
+            line-height: 2.5;
+            font-size: 1.3rem;
+            color: var(--ink-black);
+            margin: 2rem 0;
+        }
+
+        .poem .line {
+            margin: 1rem 0;
+            letter-spacing: 0.2rem;
+        }
+
+        .poem .author {
+            font-size: 1rem;
+            color: var(--warm-brown);
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* 网格布局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, #ffffff, #f8f4ec);
+            padding: 2rem;
+            border: 2px solid var(--primary-gold);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .grid-item:hover {
+            background: linear-gradient(135deg, #f8f4ec, #ffffff);
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+
+        .grid-item .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid-item h3 {
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.2rem;
+        }
+
+        .grid-item p {
+            color: var(--ink-black);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* 印章效果 */
+        .seal {
+            display: inline-block;
+            background: var(--primary-red);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.2rem;
+            box-shadow: 2px 2px 8px rgba(196, 30, 58, 0.4);
+            transform: rotate(-5deg);
+            margin: 1rem 0;
+            position: relative;
+            animation: sealStamp 0.6s ease-out, sealFloat 3s ease-in-out infinite 0.6s;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .seal:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 4px 4px 16px rgba(196, 30, 58, 0.6);
+            background: linear-gradient(135deg, var(--primary-red), #e63950);
+        }
+
+        .seal::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid var(--primary-red);
+            border-radius: 8px;
+            opacity: 0;
+            animation: sealRipple 2s ease-out infinite 0.6s;
+        }
+
+        /* 印章盖下动画 */
+        @keyframes sealStamp {
+            0% {
+                transform: rotate(-5deg) scale(2);
+                opacity: 0;
+            }
+            50% {
+                transform: rotate(-5deg) scale(0.9);
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(-5deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 印章悬浮动画 */
+        @keyframes sealFloat {
+            0%, 100% {
+                transform: rotate(-5deg) translateY(0);
+            }
+            50% {
+                transform: rotate(-5deg) translateY(-5px);
+            }
+        }
+
+        /* 印章波纹效果 */
+        @keyframes sealRipple {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* 水墨分割线 */
+        .ink-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ink-black), transparent);
+            margin: 2rem 0;
+            opacity: 0.3;
+        }
+
+        /* 底部 */
+        .footer {
+            background: linear-gradient(90deg, var(--ink-black), var(--deep-blue), var(--ink-black));
+            color: var(--paper-cream);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            letter-spacing: 0.2rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+                letter-spacing: 0.3rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .scroll-card {
+                padding: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 1.5rem;
+            }
+
+            .poem {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 淡入动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .scroll-card:nth-child(2) { animation-delay: 0.2s; }
+        .scroll-card:nth-child(3) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="ink-wash-bg"></div>
+    <div class="cloud-pattern"></div>
+
+    <header class="header">
+        <h1>墨韵雅集</h1>
+        <p>传承千年文化 · 品味国学经典</p>
+    </header>
+
+    <main class="container">
+        <section class="scroll-card">
+            <h2 class="card-title">诗韵流长</h2>
+            <div class="poem">
+                <div class="line">床前明月光，疑是地上霜。</div>
+                <div class="line">举头望明月，低头思故乡。</div>
+                <div class="author">—— 李白《静夜思》</div>
+            </div>
+            <div style="text-align: center;">
+                <span class="seal">唐诗</span>
+            </div>
+        </section>
+
+        <section class="scroll-card">
+            <h2 class="card-title">文人四艺</h2>
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon">🎨</div>
+                    <h3>琴</h3>
+                    <p>古琴悠扬，丝竹管弦，寄托文人雅士情怀，陶冶情操。</p>
+                </div>
+                <div class="grid-item">
+                    <div class="icon">🎭</div>
+                    <h3>棋</h3>
+                    <p>围棋对弈，黑白交错，运筹帷幄之间，尽显智者风范。</p>
+                </div>
+                <div class="grid-item">
+                    <div class="icon">✍️</div>
+                    <h3>书</h3>
+                    <p>笔墨纸砚，挥毫泼墨，龙飞凤舞之间，书写千古华章。</p>
+                </div>
+                <div class="grid-item">
+                    <div class="icon">🖼️</div>
+                    <h3>画</h3>
+                    <p>山水花鸟，工笔写意，丹青妙笔之间，绘就万里河山。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="scroll-card">
+            <h2 class="card-title">国学经典</h2>
+            <div class="ink-divider"></div>
+            <div class="grid">
+                <div class="grid-item">
+                    <h3>《论语》</h3>
+                    <p>学而时习之，不亦说乎？有朋自远方来，不亦乐乎？</p>
+                </div>
+                <div class="grid-item">
+                    <h3>《道德经》</h3>
+                    <p>道可道，非常道；名可名，非常名。无名天地之始，有名万物之母。</p>
+                </div>
+                <div class="grid-item">
+                    <h3>《诗经》</h3>
+                    <p>关关雎鸠，在河之洲。窈窕淑女，君子好逑。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>❖ 墨韵雅集 · 传承国学经典 ❖</p>
+        <p>弘扬中华优秀传统文化</p>
+    </footer>
+</body>
+</html>
